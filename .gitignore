@@ -1,0 +1,24 @@
+# 文档不提交
+*.md
+
+# 编译产物
+**/bin/
+**/obj/
+build/
+out/
+*.dll
+*.pdb
+
+# 测试与探测程序
+poc/
+samples/GameApiProbe/
+
+# 第三方参考包（版权归原作者，不随仓库分发）
+reference/
+third_party/
+!third_party/.gitkeep
+
+# 系统杂项
+.DS_Store
+Thumbs.db
+*.user
