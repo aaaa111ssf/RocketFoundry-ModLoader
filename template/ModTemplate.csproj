@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>{{ASSEMBLY}}</AssemblyName>
+    <RootNamespace>{{NAMESPACE}}</RootNamespace>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <DebugType>none</DebugType>
+    <!-- 游戏数据目录，改这一处就能换机器 -->
+    <GameData Condition="'$(GameData)' == ''">{{GAMEDATA}}</GameData>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 模组接口，相当于 SFS 的 Assembly-CSharp -->
+    <Reference Include="RfLoader.Core">
+      <HintPath>$(GameData)\RfLoader.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- 补丁库 -->
+    <Reference Include="0Harmony">
+      <HintPath>{{HARMONY}}</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- 想直接调游戏内部 API 就打开下面这段，和 SFS 引用游戏程序集是一回事 -->
+  <!--
+  <ItemGroup>
+    <Reference Include="$(GameData)\RocketFoundry*.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(GameData)\GodotSharp.dll">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  -->
+</Project>

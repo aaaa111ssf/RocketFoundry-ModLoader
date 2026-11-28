@@ -11,6 +11,7 @@ out/
 
 # 测试与探测程序
 poc/
+_test/
 samples/GameApiProbe/
 
 # 第三方参考包（版权归原作者，不随仓库分发）

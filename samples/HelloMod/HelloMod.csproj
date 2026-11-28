@@ -1,18 +1,22 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net9.0</TargetFramework>
     <AssemblyName>HelloMod</AssemblyName>
     <Nullable>disable</Nullable>
     <LangVersion>latest</LangVersion>
     <DebugType>none</DebugType>
+    <!-- 游戏数据目录，换机器时改这一处 -->
+    <GameData Condition="'$(GameData)' == ''">D:\RocketFoundry-Windows-x86_64 (5)\data_RocketFoundry_windows_x86_64</GameData>
   </PropertyGroup>
   <ItemGroup>
+    <!-- 模组接口，相当于 SFS 的 Assembly-CSharp -->
     <Reference Include="RfLoader.Core">
-      <HintPath>../../build/RfLoader.Core.dll</HintPath>
+      <HintPath>$(GameData)\RfLoader.Core.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <!-- 补丁库 -->
     <Reference Include="0Harmony">
-      <HintPath>../../third_party/lib/0Harmony.dll</HintPath>
+      <HintPath>$(GameData)\..\RfLoader\libs\0Harmony.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>
