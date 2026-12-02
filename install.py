@@ -70,15 +70,24 @@ def main():
     report = os.path.join(BUILD, "_patch_report.txt")
     patched = os.path.join(BUILD, "RocketFoundry.patched.dll")
     print("[1/4] 生成补丁副本...")
+    # 先清掉上次留下的，不然会被误判成这次生成的
+    if os.path.exists(patched):
+        os.remove(patched)
     r = subprocess.run([PATCHER, "patch", dll, report, patched], capture_output=True, text=True)
-    if r.returncode != 0 or not os.path.exists(patched):
-        print("  补丁失败:", r.stdout, r.stderr)
-        sys.exit(1)
-
-    # 2. 备份并替换
-    print("[2/4] 替换游戏程序集...")
-    backup(dll)
-    shutil.copy2(patched, dll)
+    if os.path.exists(patched):
+        # 2. 备份并替换
+        print("[2/4] 替换游戏程序集...")
+        backup(dll)
+        shutil.copy2(patched, dll)
+        os.remove(patched)
+    else:
+        # 没产出补丁文件，多半是已经打过了
+        c = subprocess.run([PATCHER, "check", dll], capture_output=True, text=True)
+        if c.returncode == 0:
+            print("[2/4] 游戏程序集已经打过补丁，跳过")
+        else:
+            print("  补丁失败:", r.stdout, r.stderr)
+            sys.exit(1)
 
     # 3. 放加载器和依赖
     print("[3/4] 部署加载器...")
